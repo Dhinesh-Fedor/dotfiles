@@ -35,10 +35,10 @@ return {
     shadowColour               = "rgba(" .. scheme.inversePrimary .. "10)",
 
     -- Gaps
-    workspaceGaps              = 20,
+    workspaceGaps              = 10,
     windowGapsIn               = 5,
     windowGapsOut              = 10,
-    singleWindowGapsOut        = 20,
+    singleWindowGapsOut        = 10,
 
     -- Window styling
     windowOpacity              = 0.80,
@@ -48,9 +48,9 @@ return {
     inactiveWindowBorderColour = "rgba(" .. scheme.onSurfaceVariant .. "11)",
 
     -- Misc
-    volumeStep                 = 1,
+    volumeStep                 = 10,
     volumeMax                  = 100,
-    cursorTheme                = "Bibata-Modern-Amber",
+    cursorTheme                = "Bibata-Modern-Classic",
     cursorSize                 = 24,
     sleepGestureCmd            = "systemctl suspend-then-hibernate",
 

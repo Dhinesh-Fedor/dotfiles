@@ -22,14 +22,16 @@
         "clock": {
             "background": true,
             "showDate": true,
-            "showIcon": true
+            "showIcon": true,
+            "showSeconds": false
         },
         "persistent": true,
         "popouts": {
             "activeWindow": true
         },
         "scrollActions": {
-            "volume": true
+            "brightness": false,
+            "volume": false
         },
         "statusIcons": [
             {
@@ -57,7 +59,7 @@
                 "id": "lockStatus"
             },
             {
-                "enabled": true,
+                "enabled": false,
                 "id": "kbLayout"
             }
         ],
@@ -95,7 +97,9 @@
                     "autocomplete",
                     "calc"
                 ],
+                "dangerous": false,
                 "description": "Do simple math equations (powered by Qalc)",
+                "enabled": true,
                 "icon": "calculate",
                 "name": "Calculator"
             },
@@ -104,7 +108,9 @@
                     "autocomplete",
                     "scheme"
                 ],
+                "dangerous": false,
                 "description": "Change the current colour scheme",
+                "enabled": true,
                 "icon": "palette",
                 "name": "Scheme"
             },
@@ -113,7 +119,9 @@
                     "autocomplete",
                     "wallpaper"
                 ],
+                "dangerous": false,
                 "description": "Change the current wallpaper",
+                "enabled": true,
                 "icon": "image",
                 "name": "Wallpaper"
             },
@@ -122,7 +130,9 @@
                     "autocomplete",
                     "variant"
                 ],
+                "dangerous": false,
                 "description": "Change the current scheme variant",
+                "enabled": true,
                 "icon": "colors",
                 "name": "Variant"
             },
@@ -132,7 +142,9 @@
                     "wallpaper",
                     "-r"
                 ],
+                "dangerous": false,
                 "description": "Switch to a random wallpaper",
+                "enabled": true,
                 "icon": "casino",
                 "name": "Random"
             },
@@ -141,7 +153,9 @@
                     "setMode",
                     "light"
                 ],
+                "dangerous": false,
                 "description": "Change the scheme to light mode",
+                "enabled": true,
                 "icon": "light_mode",
                 "name": "Light"
             },
@@ -150,7 +164,9 @@
                     "setMode",
                     "dark"
                 ],
+                "dangerous": false,
                 "description": "Change the scheme to dark mode",
+                "enabled": true,
                 "icon": "dark_mode",
                 "name": "Dark"
             },
@@ -161,6 +177,7 @@
                 ],
                 "dangerous": true,
                 "description": "Shutdown the system",
+                "enabled": true,
                 "icon": "power_settings_new",
                 "name": "Shutdown"
             },
@@ -171,6 +188,7 @@
                 ],
                 "dangerous": true,
                 "description": "Reboot the system",
+                "enabled": true,
                 "icon": "cached",
                 "name": "Reboot"
             },
@@ -182,6 +200,7 @@
                 ],
                 "dangerous": true,
                 "description": "Log out of the current session",
+                "enabled": true,
                 "icon": "exit_to_app",
                 "name": "Logout"
             },
@@ -190,7 +209,9 @@
                     "loginctl",
                     "lock-session"
                 ],
+                "dangerous": false,
                 "description": "Lock the current session",
+                "enabled": true,
                 "icon": "lock",
                 "name": "Lock"
             },
@@ -199,7 +220,9 @@
                     "systemctl",
                     "suspend"
                 ],
+                "dangerous": false,
                 "description": "Suspend",
+                "enabled": true,
                 "icon": "bedtime",
                 "name": "Sleep"
             },
@@ -210,7 +233,9 @@
                     "nexus",
                     "open"
                 ],
+                "dangerous": false,
                 "description": "Configure the shell",
+                "enabled": true,
                 "icon": "settings",
                 "name": "Settings"
             }
@@ -228,14 +253,20 @@
         }
     },
     "nexus": {
-        "networkRescanInterval": 5000
+        "networkRescanInterval": 15000
+    },
+    "notifs": {
+        "defaultExpireTimeout": 7000,
+        "expire": true,
+        "fullscreenExpireTimeout": 7000
     },
     "services": {
-        "audioIncrement": 0.05,
-        "defaultPlayer": "Spotify",
+        "audioIncrement": 0.06,
+        "defaultPlayer": "Mozilla zen",
         "gpuType": "Auto",
         "lyricsBackend": "Auto",
-        "useFahrenheit": false
+        "smartScheme": false,
+        "weatherUnits": "Celsius"
     },
     "session": {
         "commands": {
@@ -263,8 +294,41 @@
         "dragThreshold": 30,
         "vimKeybinds": false
     },
+    "sidebar": {
+        "dragThreshold": 50
+    },
     "utilities": {
         "maxToasts": 8,
+        "quickToggles": [
+            {
+                "enabled": true,
+                "id": "wifi"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": true,
+                "id": "mic"
+            },
+            {
+                "enabled": true,
+                "id": "settings"
+            },
+            {
+                "enabled": true,
+                "id": "gameMode"
+            },
+            {
+                "enabled": true,
+                "id": "dnd"
+            },
+            {
+                "enabled": true,
+                "id": "vpn"
+            }
+        ],
         "toasts": {
             "nowPlaying": true
         }

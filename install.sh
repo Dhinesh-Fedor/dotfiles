@@ -206,7 +206,7 @@ if [[ -d "$repo_dir/home" ]]; then
 fi
 
 mv -f -- "$manifest_tmp" "$manifest"
-chmod +x "$HOME/.local/bin/caelestia-screenshot" 2>/dev/null || true
+chmod +x "$HOME/.local/bin/caelestia-screenshot" "$HOME/.local/bin/caelestia-live-wallpaper" 2>/dev/null || true
 
 if [[ -f "$config_dir/systemd/user/gtklock.service" || -f "$config_dir/systemd/user/waypaper-caelestia-theme.path" ]]; then
     if ! systemctl --user daemon-reload 2>/dev/null; then
@@ -256,7 +256,7 @@ while IFS=$'\t' read -r kind rel _status _backup_rel; do
     fi
 done < "$manifest"
 
-for shell_file in "$repo_dir/install.sh" "$repo_dir/uninstall.sh" "$repo_dir/home/.local/bin/caelestia-screenshot"; do
+for shell_file in "$repo_dir/install.sh" "$repo_dir/uninstall.sh" "$repo_dir/home/.local/bin/caelestia-screenshot" "$repo_dir/home/.local/bin/caelestia-live-wallpaper"; do
     if ! bash -n "$shell_file"; then
         printf 'Validation failed: shell syntax error in %s\n' "$shell_file" >&2
         validation_failed=1

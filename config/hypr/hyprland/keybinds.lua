@@ -82,7 +82,7 @@ hl.bind("CTRL + ALT + Tab", hl.dsp.group.next(), { repeating = true })
 hl.bind("CTRL + SHIFT + ALT + Tab", hl.dsp.group.prev(), { repeating = true })
 hl.bind(vars.kbToggleGroup, hl.dsp.group.toggle())
 hl.bind(vars.kbUngroup, hl.dsp.window.move({ out_of_group = true }))
-hl.bind("SUPER + SHIFT + Comma", hl.dsp.group.lock_active())
+hl.bind("SUPER + SHIFT + Comma", hl.dsp.group.lock())
 
 -- Window actions
 hl.bind("SUPER + left", hl.dsp.focus({ direction = "left" }))
@@ -144,7 +144,7 @@ hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("waypaper"))
 hl.bind("SUPER + ALT + W", hl.dsp.exec_cmd("waypaper --random"))
 
 -- Utilities
-hl.bind("Print", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/caelestia-screenshot"), { locked = true })
+hl.bind("Print", hl.dsp.exec_cmd("/home/dhinesh-fedor/.local/bin/caelestia-screenshot"), { locked = true })
 hl.bind("SUPER + SHIFT + S", hl.dsp.global("caelestia:screenshotFreeze"))
 hl.bind("SUPER + SHIFT + ALT + S", hl.dsp.global("caelestia:screenshot"))
 hl.bind("SUPER + ALT + R", hl.dsp.exec_cmd("caelestia record -s"))

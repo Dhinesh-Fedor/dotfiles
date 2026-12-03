@@ -15,16 +15,16 @@ SCHEME_FILE = STATE_HOME / "caelestia/scheme.json"
 STYLE_FILE = CONFIG_HOME / "waypaper/style.css"
 
 FALLBACK = {
-    "background": "131317",
-    "surface": "1c1b1f",
-    "surfaceContainerHigh": "2a292e",
-    "surfaceContainerHighest": "353438",
-    "onSurface": "e5e1e7",
-    "onSurfaceVariant": "c8c5d1",
-    "primary": "c2c1ff",
-    "primaryContainer": "414178",
+    "background": "131313",
+    "surface": "1c1c1c",
+    "surfaceContainerHigh": "2a2a2a",
+    "surfaceContainerHighest": "353535",
+    "onSurface": "e5e5e5",
+    "onSurfaceVariant": "c8c8c8",
+    "primary": "c4c4c4",
+    "primaryContainer": "414141",
     "onPrimaryContainer": "ffffff",
-    "outline": "777680",
+    "outline": "777777",
 }
 
 

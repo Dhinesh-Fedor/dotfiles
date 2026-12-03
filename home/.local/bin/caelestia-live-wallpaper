@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/wallpaper"
+live_path_file="$state_dir/live-path.txt"
+
+stop_live_wallpaper() {
+    pkill -TERM -x mpvpaper 2>/dev/null || true
+
+    for _ in {1..40}; do
+        pgrep -x mpvpaper >/dev/null 2>&1 || return 0
+        sleep 0.05
+    done
+
+    pkill -KILL -x mpvpaper 2>/dev/null || true
+}
+
+start_video() {
+    exec mpvpaper -p -o 'no-audio loop-file=inf' ALL "$1"
+}
+
+case "${1:-}" in
+    --set)
+        [[ $# -ge 2 ]] || { printf 'Usage: caelestia-live-wallpaper --set VIDEO\n' >&2; exit 2; }
+        video="$2"
+        [[ -f "$video" ]] || { printf 'Video not found: %s\n' "$video" >&2; exit 1; }
+        mkdir -p -- "$state_dir"
+        temp_file="$live_path_file.$BASHPID"
+        printf '%s\n' "$video" > "$temp_file"
+        mv -f -- "$temp_file" "$live_path_file"
+        stop_live_wallpaper
+        start_video "$video"
+        ;;
+    --restore)
+        if [[ -s "$live_path_file" ]]; then
+            IFS= read -r video < "$live_path_file"
+            if [[ -f "$video" ]]; then
+                stop_live_wallpaper
+                start_video "$video"
+            else
+                rm -f -- "$live_path_file"
+            fi
+        fi
+        ;;
+    --image)
+        [[ $# -ge 2 ]] || { printf 'Usage: caelestia-live-wallpaper --image IMAGE [OPTIONS]\n' >&2; exit 2; }
+        image="$2"
+        shift 2
+        stop_live_wallpaper
+        rm -f -- "$live_path_file"
+        exec caelestia wallpaper -f "$image" "$@"
+        ;;
+    --random)
+        shift
+        stop_live_wallpaper
+        rm -f -- "$live_path_file"
+        exec caelestia wallpaper -r "$@"
+        ;;
+    --clear)
+        stop_live_wallpaper
+        rm -f -- "$live_path_file"
+        ;;
+    *)
+        printf 'Usage: caelestia-live-wallpaper {--set VIDEO|--restore|--image IMAGE|--random|--clear}\n' >&2
+        exit 2
+        ;;
+esac

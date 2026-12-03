@@ -26,6 +26,9 @@ hl.on("hyprland.start", function()
 
     -- Start shell
     hl.exec_cmd("caelestia shell -d")
+
+    -- Restore the selected still or live wallpaper
+    hl.exec_cmd(os.getenv("HOME") .. "/.local/bin/caelestia-live-wallpaper --restore")
 end)
 
 -- Resizer listener
